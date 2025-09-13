@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPath - Your Future Starts Here</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 50%, #ffffff 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #1a3409, #2d5016);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #4a7c59, #6b9b7a);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(74, 124, 89, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #2d5016;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2d5016;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4a7c59;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .dashboard-card {
+            background: linear-gradient(135deg, #f8fffe 0%, #e8f5e8 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            border-color: #4a7c59;
+            box-shadow: 0 15px 40px rgba(74, 124, 89, 0.2);
+        }
+
+        .dashboard-card h3 {
+            color: #2d5016;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-container {
+            background: linear-gradient(135deg, #4a7c59, #6b9b7a);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+        }
+
+        .question h3 {
+            margin-bottom: 1rem;
+        }
+
+        .options {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .option {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: white;
+        }
+
+        .option.selected {
+            background: white;
+            color: #2d5016;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .course-actions {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        .action-btn.liked {
+            background: #ff4757;
+        }
+
+        .action-btn.hidden {
+            background: #747d8c;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            margin: 1rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #4a7c59;
+            background: transparent;
+            color: #4a7c59;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: #4a7c59;
+            color: white;
+        }
+
+        .user-info {
+            background: linear-gradient(135deg, #f8fffe, #e8f5e8);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .personalized-content {
+            background: linear-gradient(135deg, #fff5f5, #f0fff0);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 4px solid #4a7c59;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4a7c59, #6b9b7a);
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">🎓 CareerPath</div>
+            <div class="nav-buttons" id="navButtons">
+                <a href="#" class="btn btn-primary" onclick="showPage('login')">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Page -->
+    <div class="page active" id="loginPage">
+        <div class="container">
+            <div class="card">
+                <h2 style="text-align: center; color: #2d5016; margin-bottom: 2rem;">Welcome to CareerPath</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" placeholder="City, State" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="caste">Category</label>
+                        <select id="caste" name="caste" required>
+                            <option value="">Select Category</option>
+                            <option value="general">General</option>
+                            <option value="obc">OBC</option>
+                            <option value="sc">SC</option>
+                            <option value="st">ST</option>
+                            <option value="ews">EWS</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Enter Dashboard</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div class="page" id="dashboardPage">
+        <div class="container">
+            <div class="user-info" id="userInfo">
+                <h3>Welcome back!</h3>
+                <p id="userDetails"></p>
+                <button class="btn btn-secondary" onclick="editProfile()" style="margin-top: 1rem;">Edit Profile</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card" onclick="showCareerGuidance()">
+                    <h3>🎯 Career Guidance</h3>
+                    <p>Get personalized career recommendations based on your profile and interests</p>
+                </div>
+                <div class="dashboard-card" onclick="showLiked()">
+                    <h3>❤️ My Favorites</h3>
+                    <p>View your liked colleges, courses, and scholarships</p>
+                </div>
+                <div class="dashboard-card" onclick="showSearch()">
+                    <h3>🔍 Search & Explore</h3>
+                    <p>Search for colleges, courses, and scholarships</p>
+                </div>
+                <div class="dashboard-card" onclick="takeQuiz()">
+                    <h3>🧩 Fun Quiz</h3>
+                    <p>Take our AI-powered quiz to discover your ideal career path</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Career Guidance Page -->
+    <div class="page" id="careerGuidancePage">
+        <div class="container">
+            <button class="btn btn-secondary" onclick="showPage('dashboard')" style="margin-bottom: 2rem;">← Back to Dashboard</button>
+            
+            <div class="card">
+                <h2 style="color: #2d5016;">Career Guidance</h2>
+                <div class="form-group">
+                    <label for="currentClass">What class/stream are you currently in?</label>
+                    <select id="currentClass" onchange="showStreamInfo()">
+                        <option value="">Select your current status</option>
+                        <option value="class10">Class 10</option>
+                        <option value="class12-science">Class 12 - Science</option>
+                        <option value="class12-commerce">Class 12 - Commerce</option>
+                        <option value="class12-arts">Class 12 - Arts</option>
+                        <option value="graduate">Graduate</option>
+                        <option value="postgraduate">Post Graduate</option>
+                    </select>
+                </div>
+                
+                <div id="streamInfo" style="display: none;">
+                    <div class="personalized-content">
+                        <h3 id="streamTitle"></h3>
+                        <div id="personalizedMessage"></div>
+                        <div id="benefitsContent"></div>
+                        <div id="scholarshipInfo"></div>
+                        
+                        <button class="btn btn-primary" onclick="showInterestQuiz()" style="margin-top: 1rem;">
+                            🧠 Know Your Interests
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Page -->
+    <div class="page" id="searchPage">
+        <div class="container">
+            <button class="btn btn-secondary" onclick="showPage('dashboard')" style="margin-bottom: 2rem;">← Back to Dashboard</button>
+            
+            <div class="card">
+                <h2 style="color: #2d5016;">Search & Explore</h2>
+                <input type="text" class="search-bar" id="searchInput" placeholder="Search for colleges, courses, or scholarships..." oninput="performSearch()">
+                
+                <div class="filters">
+                    <button class="filter-btn active" onclick="setFilter('all')">All</button>
+                    <button class="filter-btn" onclick="setFilter('colleges')">Colleges</button>
+                    <button class="filter-btn" onclick="setFilter('courses')">Courses</button>
+                    <button class="filter-btn" onclick="setFilter('scholarships')">Scholarships</button>
+                </div>
+                
+                <div id="searchResults" class="course-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liked Items Page -->
+    <div class="page" id="likedPage">
+        <div class="container">
+            <button class="btn btn-secondary" onclick="showPage('dashboard')" style="margin-bottom: 2rem;">← Back to Dashboard</button>
+            
+            <div class="card">
+                <h2 style="color: #2d5016;">My Favorites</h2>
+                <div id="likedContent" class="course-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div class="modal" id="quizModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('quizModal')">&times;</button>
+            <div class="quiz-container">
+                <h2>Discover Your Interests</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="quizProgress"></div>
+                </div>
+                <div id="quizContent"></div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" style="display: none;">Previous</button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Detail Modal -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('courseModal')">&times;</button>
+            <div id="courseDetails"></div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('editProfileModal')">&times;</button>
+            <h2 style="color: #2d5016;">Edit Profile</h2>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label for="editName">Full Name</label>
+                    <input type="text" id="editName" name="editName">
+                </div>
+                <div class="form-group">
+                    <label for="editLocation">Location</label>
+                    <input type="text" id="editLocation" name="editLocation">
+                </div>
+                <div class="form-group">
+                    <label for="editGender">Gender</label>
+                    <select id="editGender" name="editGender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editCaste">Category</label>
+                    <select id="editCaste" name="editCaste">
+                        <option value="general">General</option>
+                        <option value="obc">OBC</option>
+                        <option value="sc">SC</option>
+                        <option value="st">ST</option>
+                        <option value="ews">EWS</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let likedItems = [];
+        let hiddenItems = [];
+        let currentFilter = 'all';
+        let currentQuestionIndex = 0;
+        let quizAnswers = [];
+
+        // Sample data
+        const sampleCourses = [
+            {
+                id: 1,
+                type: 'course',
+                name: 'Computer Science & Engineering',
+                category: 'Engineering',
+                description: 'Learn programming, algorithms, and software development',
+                duration: '4 years',
+                eligibility: 'Class 12 with PCM',
+                avgFee: '₹2-8 lakhs per year',
+                details: 'Computer Science Engineering is one of the most sought-after branches that deals with the design and development of computer systems and software applications. Students learn programming languages, data structures, algorithms, database management, and more.',
+                careerOptions: ['Software Developer', 'Data Scientist', 'AI Engineer', 'Cybersecurity Specialist'],
+                topColleges: ['IIT Delhi', 'IIT Bombay', 'BITS Pilani', 'IIIT Hyderabad']
+            },
+            {
+                id: 2,
+                type: 'course',
+                name: 'Bachelor of Commerce (B.Com)',
+                category: 'Commerce',
+                description: 'Foundation in accounting, finance, and business',
+                duration: '3 years',
+                eligibility: 'Class 12 with Commerce/Arts',
+                avgFee: '₹30,000-2 lakhs per year',
+                details: 'Bachelor of Commerce provides a strong foundation in commerce, accounting, taxation, and business management. Students gain knowledge in financial accounting, business law, economics, and corporate governance.',
+                careerOptions: ['Chartered Accountant', 'Financial Analyst', 'Banking Professional', 'Tax Consultant'],
+                topColleges: ['Shri Ram College of Commerce', 'Lady Shri Ram College', 'Loyola College Chennai']
+            },
+            {
+                id: 3,
+                type: 'college',
+                name: 'Indian Institute of Technology, Delhi',
+                category: 'Engineering',
+                description: 'Premier engineering and technology institute',
+                location: 'New Delhi',
+                established: '1961',
+                ranking: 'NIRF Rank: 2',
+                details: 'IIT Delhi is one of the oldest and most prestigious engineering colleges in India. It offers undergraduate, postgraduate, and doctoral programs in various engineering and technology fields.',
+                courses: ['Computer Science', 'Electrical Engineering', 'Mechanical Engineering', 'Chemical Engineering'],
+                admissionProcess: 'JEE Advanced',
+                fees: '₹2.5 lakhs per year'
+            },
+            {
+                id: 4,
+                type: 'scholarship',
+                name: 'National Merit Scholarship',
+                category: 'Merit-based',
+                description: 'For academically excellent students',
+                amount: '₹12,000 per year',
+                eligibility: 'Class 12 with 85%+ marks',
+                details: 'The National Merit Scholarship is awarded to students who have demonstrated exceptional academic performance. It supports students pursuing higher education in recognized institutions.',
+                applicationDeadline: 'March 31, 2025',
+                benefits: ['Tuition fee support', 'Monthly stipend', 'Book allowance'],
+                applicationProcess: 'Online application through government portal'
+            },
+            {
+                id: 5,
+                type: 'course',
+                name: 'Bachelor of Arts in Psychology',
+                category: 'Arts',
+                description: 'Study of human behavior and mental processes',
+                duration: '3 years',
+                eligibility: 'Class 12 in any stream',
+                avgFee: '₹50,000-3 lakhs per year',
+                details: 'Psychology is the scientific study of mind and behavior. Students learn about cognitive processes, personality development, psychological disorders, and therapeutic techniques.',
+                careerOptions: ['Clinical Psychologist', 'Counselor', 'HR Professional', 'Research Psychologist'],
+                topColleges: ['University of Delhi', 'Jamia Millia Islamia', 'Christ University']
+            },
+            {
+                id: 6,
+                type: 'college',
+                name: 'All India Institute of Medical Sciences',
+                category: 'Medical',
+                description: 'Premier medical education and research institute',
+                location: 'New Delhi',
+                established: '1956',
+                ranking: 'NIRF Rank: 1 (Medical)',
+                details: 'AIIMS is the apex healthcare institute and medical college in India. It offers undergraduate and postgraduate medical courses and is known for excellence in medical education and research.',
+                courses: ['MBBS', 'MD/MS', 'Nursing', 'Pharmacy'],
+                admissionProcess: 'NEET UG/PG',
+                fees: 'Very nominal fees'
+            }
+        ];
+
+        const quizQuestions = [
+            {
+                question: "What type of problems do you enjoy solving most?",
+                options: [
+                    { text: "Technical and logical problems", weight: { tech: 3, creative: 1, business: 1, science: 2 } },
+                    { text: "Creative and artistic challenges", weight: { tech: 1, creative: 3, business: 1, science: 1 } },
+                    { text: "Business and strategic problems", weight: { tech: 1, creative: 1, business: 3, science: 1 } },
+                    { text: "Scientific research questions", weight: { tech: 2, creative: 1, business: 1, science: 3 } }
+                ]
+            },
+            {
+                question: "In group projects, you usually:",
+                options: [
+                    { text: "Take charge and lead the team", weight: { tech: 1, creative: 1, business: 3, science: 2 } },
+                    { text: "Come up with creative ideas", weight: { tech: 1, creative: 3, business: 1, science: 1 } },
+                    { text: "Handle technical implementation", weight: { tech: 3, creative: 1, business: 1, science: 2 } },
+                    { text: "Research and analyze data", weight: { tech: 2, creative: 1, business: 1, science: 3 } }
+                ]
+            },
+            {
+                question: "Your ideal work environment would be:",
+                options: [
+                    { text: "A high-tech office with latest equipment", weight: { tech: 3, creative: 1, business: 2, science: 2 } },
+                    { text: "A creative studio or workshop", weight: { tech: 1, creative: 3, business: 1, science: 1 } },
+                    { text: "A corporate office with networking opportunities", weight: { tech: 1, creative: 1, business: 3, science: 1 } },
+                    { text: "A laboratory or research facility", weight: { tech: 2, creative: 1, business: 1, science: 3 } }
+                ]
+            }
+        ];
+
+        // Event handlers
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            currentUser = {
+                name: formData.get('name'),
+                location: formData.get('location'),
+                gender: formData.get('gender'),
+                caste: formData.get('caste')
+            };
+            updateNavigation();
+            showPage('dashboard');
+        });
+
+        document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            currentUser = {
+                name: formData.get('editName'),
+                location: formData.get('editLocation'),
+                gender: formData.get('editGender'),
+                caste: formData.get('editCaste')
+            };
+            closeModal('editProfileModal');
+            showPage('dashboard');
+        });
+
+        // Navigation functions
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId + 'Page').classList.add('active');
+            
+            if (pageId === 'dashboard' && currentUser) {
+                updateUserInfo();
+            } else if (pageId === 'search') {
+                displaySearchResults(sampleCourses);
+            } else if (pageId === 'liked') {
+                displayLikedItems();
+            }
+        }
+
+        function updateNavigation() {
+            const navButtons = document.getElementById('navButtons');
+            if (currentUser) {
+                navButtons.innerHTML = `
+                    <span style="color: white;">Hello, ${currentUser.name}</span>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                `;
+            } else {
+                navButtons.innerHTML = `
+                    <a href="#" class="btn btn-primary" onclick="showPage('login')">Login</a>
+                `;
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            likedItems = [];
+            hiddenItems = [];
+            updateNavigation();
+            showPage('login');
+        }
+
+        function updateUserInfo() {
+            if (currentUser) {
+                const userDetails = document.getElementById('userDetails');
+                userDetails.innerHTML = `
+                    <strong>${currentUser.name}</strong> | ${currentUser.location} | ${currentUser.gender} | ${currentUser.caste.toUpperCase()}
+                `;
+            }
+        }
+
+        function editProfile() {
+            if (currentUser) {
+                document.getElementById('editName').value = currentUser.name;
+                document.getElementById('editLocation').value = currentUser.location;
+                document.getElementById('editGender').value = currentUser.gender;
+                document.getElementById('editCaste').value = currentUser.caste;
+                document.getElementById('editProfileModal').classList.add('active');
+            }
+        }
+
+        // Career guidance functions
+        function showCareerGuidance() {
+            showPage('careerGuidance');
+        }
+
+        function showStreamInfo() {
+            const stream = document.getElementById('currentClass').value;
+            const streamInfo = document.getElementById('streamInfo');
+            const streamTitle = document.getElementById('streamTitle');
+            const personalizedMessage = document.getElementById('personalizedMessage');
+            const benefitsContent = document.getElementById('benefitsContent');
+            const scholarshipInfo = document.getElementById('scholarshipInfo');
+
+            if (!stream) {
+                streamInfo.style.display = 'none';
+                return;
+            }
+
+            streamInfo.style.display = 'block';
+            
+            const streamData = {
+                'class10': {
+                    title: 'After Class 10 - Choose Your Path',
+                    message: getPersonalizedMessage('class10'),
+                    benefits: 'This is a crucial decision point. You can choose from Science, Commerce, or Arts streams based on your interests and career goals.',
+                    scholarships: getScholarshipInfo('class10')
+                },
+                'class12-science': {
+                    title: 'Science Stream - Engineering & Medical Opportunities',
+                    message: getPersonalizedMessage('class12-science'),
+                    benefits: 'Science stream opens doors to engineering, medical, research, and technology careers. High demand in job market with excellent growth prospects.',
+                    scholarships: getScholarshipInfo('class12-science')
+                },
+                'class12-commerce': {
+                    title: 'Commerce Stream - Business & Finance Careers',
+                    message: getPersonalizedMessage('class12-commerce'),
+                    benefits: 'Commerce stream leads to careers in banking, finance, accounting, business management, and entrepreneurship.',
+                    scholarships: getScholarshipInfo('class12-commerce')
+                },
+                'class12-arts': {
+                    title: 'Arts Stream - Creative & Social Careers',
+                    message: getPersonalizedMessage('class12-arts'),
+                    benefits: 'Arts stream offers diverse career options in psychology, literature, social work, journalism, and creative fields.',
+                    scholarships: getScholarshipInfo('class12-arts')
+                },
+                'graduate': {
+                    title: 'Graduate Level - Specialization Time',
+                    message: getPersonalizedMessage('graduate'),
+                    benefits: 'Time to specialize in your chosen field with postgraduate studies, professional courses, or start your career.',
+                    scholarships: getScholarshipInfo('graduate')
+                },
+                'postgraduate': {
+                    title: 'Post Graduate - Advanced Specialization',
+                    message: getPersonalizedMessage('postgraduate'),
+                    benefits: 'Advanced degrees open doors to research, academia, senior positions, and specialized professional roles.',
+                    scholarships: getScholarshipInfo('postgraduate')
+                }
+            };
+
+            const data = streamData[stream];
+            streamTitle.textContent = data.title;
+            personalizedMessage.innerHTML = data.message;
+            benefitsContent.innerHTML = `<h4>Benefits of Higher Education:</h4><p>${data.benefits}</p>`;
+            scholarshipInfo.innerHTML = data.scholarships;
+        }
+
+        function getPersonalizedMessage(stream) {
+            if (!currentUser) return '';
+            
+            const genderEncouragement = {
+                'female': 'As a woman, you have incredible opportunities in all fields. Many scholarships and programs specifically support women in education and careers.',
+                'male': 'You have diverse career opportunities ahead. Focus on your interests and leverage available resources.',
+                'other': 'Your unique perspective is valuable in any field you choose. Many inclusive programs support diverse students.'
+            };
+
+            const casteSupport = {
+                'sc': 'You have access to reserved seats, scholarships, and special support programs to help you excel.',
+                'st': 'Tribal students have dedicated quotas and financial support schemes available.',
+                'obc': 'OBC category provides access to reserved seats and various scholarship opportunities.',
+                'ews': 'Economically weaker sections have special quotas and financial aid programs.',
+                'general': 'Merit-based scholarships and competitive programs are available for your category.'
+            };
+
+            return `
+                <p><strong>Personalized for you:</strong></p>
+                <p>📍 <strong>Location advantage:</strong> Being from ${currentUser.location}, you have access to local colleges and region-specific opportunities.</p>
+                <p>👤 <strong>Gender support:</strong> ${genderEncouragement[currentUser.gender]}</p>
+                <p>🎓 <strong>Category benefits:</strong> ${casteSupport[currentUser.caste]}</p>
+            `;
+        }
+
+        function getScholarshipInfo(stream) {
+            const scholarships = {
+                'class10': [
+                    'Pre-Matric Scholarship for SC/ST/OBC students',
+                    'Merit-based scholarships for top performers',
+                    'State government scholarships'
+                ],
+                'class12-science': [
+                    'INSPIRE Scholarship for Science students',
+                    'KVPY Fellowship for research-oriented students',
+                    'Merit-cum-Means scholarships'
+                ],
+                'class12-commerce': [
+                    'Commerce Merit Scholarships',
+                    'CA Foundation scholarships',
+                    'Banking sector scholarships'
+                ],
+                'class12-arts': [
+                    'Arts and Humanities scholarships',
+                    'Social work scholarships',
+                    'Cultural talent scholarships'
+                ],
+                'graduate': [
+                    'Post-Matric Scholarship',
+                    'Merit-based university scholarships',
+                    'Professional course scholarships'
+                ],
+                'postgraduate': [
+                    'UGC NET Fellowship',
+                    'Research scholarships',
+                    'International study scholarships'
+                ]
+            };
+
+            const streamScholarships = scholarships[stream] || [];
+            return `
+                <h4>Available Scholarships:</h4>
+                <ul style="margin-left: 20px;">
+                    ${streamScholarships.map(scholarship => `<li>${scholarship}</li>`).join('')}
+                </ul>
+            `;
+        }
+
+        // Quiz functions
+        function showInterestQuiz() {
+            document.getElementById('quizModal').classList.add('active');
+            currentQuestionIndex = 0;
+            quizAnswers = [];
+            displayQuestion();
+        }
+
+        function takeQuiz() {
+            showInterestQuiz();
+        }
+
+        function displayQuestion() {
+            const quizContent = document.getElementById('quizContent');
+            const question = quizQuestions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quizProgress').style.width = progress + '%';
+
+            quizContent.innerHTML = `
+                <div class="question">
+                    <h3>Question ${currentQuestionIndex + 1} of ${quizQuestions.length}</h3>
+                    <h3>${question.question}</h3>
+                    <div class="options">
+                        ${question.options.map((option, index) => `
+                            <div class="option" onclick="selectOption(${index})" data-index="${index}">
+                                ${option.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('prevBtn').style.display = currentQuestionIndex > 0 ? 'block' : 'none';
+            document.getElementById('nextBtn').textContent = currentQuestionIndex === quizQuestions.length - 1 ? 'Get Results' : 'Next';
+        }
+
+        function selectOption(optionIndex) {
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelector(`[data-index="${optionIndex}"]`).classList.add('selected');
+            quizAnswers[currentQuestionIndex] = optionIndex;
+        }
+
+        function nextQuestion() {
+            if (quizAnswers[currentQuestionIndex] === undefined) {
+                alert('Please select an option before proceeding.');
+                return;
+            }
+
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+
+        function showQuizResults() {
+            const scores = { tech: 0, creative: 0, business: 0, science: 0 };
+            
+            quizAnswers.forEach((answerIndex, questionIndex) => {
+                const weights = quizQuestions[questionIndex].options[answerIndex].weight;
+                Object.keys(weights).forEach(category => {
+                    scores[category] += weights[category];
+                });
+            });
+
+            const maxScore = Math.max(...Object.values(scores));
+            const recommendedFields = Object.keys(scores).filter(field => scores[field] === maxScore);
+            
+            const fieldRecommendations = {
+                tech: {
+                    title: 'Technology & Engineering',
+                    courses: ['Computer Science Engineering', 'Information Technology', 'Electronics Engineering'],
+                    careers: ['Software Developer', 'Data Scientist', 'Cybersecurity Expert']
+                },
+                creative: {
+                    title: 'Creative Arts & Design',
+                    courses: ['Fine Arts', 'Graphic Design', 'Architecture', 'Fashion Design'],
+                    careers: ['Graphic Designer', 'Architect', 'Creative Director']
+                },
+                business: {
+                    title: 'Business & Management',
+                    courses: ['MBA', 'Business Administration', 'Commerce'],
+                    careers: ['Business Analyst', 'Project Manager', 'Entrepreneur']
+                },
+                science: {
+                    title: 'Science & Research',
+                    courses: ['Biology', 'Chemistry', 'Physics', 'Medicine'],
+                    careers: ['Research Scientist', 'Doctor', 'Lab Technician']
+                }
+            };
+
+            const primaryField = recommendedFields[0];
+            const recommendation = fieldRecommendations[primaryField];
+
+            document.getElementById('quizContent').innerHTML = `
+                <div style="text-align: center;">
+                    <h3>🎉 Your Results are Ready!</h3>
+                    <div style="background: white; color: #2d5016; padding: 2rem; border-radius: 10px; margin: 1rem 0;">
+                        <h3>${recommendation.title}</h3>
+                        <p style="margin: 1rem 0;">Based on your responses, you show strong interest in ${recommendation.title.toLowerCase()}.</p>
+                        
+                        <div style="text-align: left; margin: 1rem 0;">
+                            <h4>Recommended Courses:</h4>
+                            <ul>
+                                ${recommendation.courses.map(course => `<li>${course}</li>`).join('')}
+                            </ul>
+                            
+                            <h4>Potential Careers:</h4>
+                            <ul>
+                                ${recommendation.careers.map(career => `<li>${career}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="showRecommendedOptions('${primaryField}')" style="margin-top: 1rem;">
+                            🎯 Know Your Options
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('prevBtn').style.display = 'none';
+            document.getElementById('nextBtn').textContent = 'Close';
+            document.getElementById('nextBtn').onclick = () => closeModal('quizModal');
+        }
+
+        function showRecommendedOptions(field) {
+            closeModal('quizModal');
+            
+            // Filter courses based on field
+            let filteredCourses = sampleCourses.filter(item => {
+                if (field === 'tech') return item.category === 'Engineering' || item.name.includes('Computer');
+                if (field === 'business') return item.category === 'Commerce';
+                if (field === 'science') return item.category === 'Medical';
+                if (field === 'creative') return item.category === 'Arts';
+                return true;
+            });
+            
+            showPage('search');
+            displaySearchResults(filteredCourses);
+            
+            // Show personalization popup
+            setTimeout(() => {
+                alert('🎯 These recommendations are personalized based on your quiz results and profile!');
+            }, 500);
+        }
+
+        // Search functions
+        function showSearch() {
+            showPage('search');
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[onclick="setFilter('${filter}')"]`).classList.add('active');
+            performSearch();
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            let results = sampleCourses.filter(item => {
+                if (hiddenItems.includes(item.id)) return false;
+                
+                const matchesQuery = !query || 
+                    item.name.toLowerCase().includes(query) || 
+                    item.description.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query);
+                    
+                const matchesFilter = currentFilter === 'all' || item.type === currentFilter.slice(0, -1);
+                
+                return matchesQuery && matchesFilter;
+            });
+            
+            displaySearchResults(results);
+        }
+
+        function displaySearchResults(results) {
+            const searchResults = document.getElementById('searchResults');
+            
+            if (results.length === 0) {
+                searchResults.innerHTML = '<p style="text-align: center; color: #666;">No results found. Try different keywords or filters.</p>';
+                return;
+            }
+            
+            searchResults.innerHTML = results.map(item => createItemCard(item)).join('');
+        }
+
+        function createItemCard(item) {
+            const isLiked = likedItems.includes(item.id);
+            const isHidden = hiddenItems.includes(item.id);
+            
+            if (isHidden) return '';
+            
+            return `
+                <div class="course-card" onclick="showItemDetails(${item.id})">
+                    <div class="course-header">
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <div class="course-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike(${item.id})" title="Like">
+                                ❤️
+                            </button>
+                            <button class="action-btn" onclick="hideItem(${item.id})" title="Hide">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <p><strong>Category:</strong> ${item.category}</p>
+                        <p><strong>Type:</strong> ${item.type.charAt(0).toUpperCase() + item.type.slice(1)}</p>
+                        ${item.duration ? `<p><strong>Duration:</strong> ${item.duration}</p>` : ''}
+                        ${item.avgFee ? `<p><strong>Average Fee:</strong> ${item.avgFee}</p>` : ''}
+                        ${item.amount ? `<p><strong>Amount:</strong> ${item.amount}</p>` : ''}
+                        ${item.location ? `<p><strong>Location:</strong> ${item.location}</p>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showItemDetails(itemId) {
+            const item = sampleCourses.find(course => course.id === itemId);
+            if (!item) return;
+            
+            const modalContent = `
+                <h2>${item.name}</h2>
+                <div style="background: linear-gradient(135deg, #f8fffe, #e8f5e8); padding: 1.5rem; border-radius: 10px; margin: 1rem 0;">
+                    <p><strong>Category:</strong> ${item.category}</p>
+                    <p><strong>Description:</strong> ${item.description}</p>
+                    ${item.duration ? `<p><strong>Duration:</strong> ${item.duration}</p>` : ''}
+                    ${item.eligibility ? `<p><strong>Eligibility:</strong> ${item.eligibility}</p>` : ''}
+                    ${item.avgFee ? `<p><strong>Average Fee:</strong> ${item.avgFee}</p>` : ''}
+                    ${item.amount ? `<p><strong>Scholarship Amount:</strong> ${item.amount}</p>` : ''}
+                    ${item.location ? `<p><strong>Location:</strong> ${item.location}</p>` : ''}
+                    ${item.established ? `<p><strong>Established:</strong> ${item.established}</p>` : ''}
+                    ${item.ranking ? `<p><strong>Ranking:</strong> ${item.ranking}</p>` : ''}
+                </div>
+                
+                ${item.details ? `<div style="margin: 1rem 0;"><h3>Details</h3><p>${item.details}</p></div>` : ''}
+                
+                ${item.careerOptions ? `
+                    <div style="margin: 1rem 0;">
+                        <h3>Career Options</h3>
+                        <ul style="margin-left: 20px;">
+                            ${item.careerOptions.map(career => `<li>${career}</li>`).join('')}
+                        </ul>
+                    </div>
+                ` : ''}
+                
+                ${item.topColleges ? `
+                    <div style="margin: 1rem 0;">
+                        <h3>Top Colleges</h3>
+                        <ul style="margin-left: 20px;">
+                            ${item.topColleges.map(college => `<li>${college}</li>`).join('')}
+                        </ul>
+                    </div>
+                ` : ''}
+                
+                ${item.courses ? `
+                    <div style="margin: 1rem 0;">
+                        <h3>Available Courses</h3>
+                        <ul style="margin-left: 20px;">
+                            ${item.courses.map(course => `<li>${course}</li>`).join('')}
+                        </ul>
+                    </div>
+                ` : ''}
+                
+                ${item.benefits ? `
+                    <div style="margin: 1rem 0;">
+                        <h3>Benefits</h3>
+                        <ul style="margin-left: 20px;">
+                            ${item.benefits.map(benefit => `<li>${benefit}</li>`).join('')}
+                        </ul>
+                    </div>
+                ` : ''}
+                
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="showRelatedOptions(${item.id})">
+                        🎯 Know Your Options
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('courseDetails').innerHTML = modalContent;
+            document.getElementById('courseModal').classList.add('active');
+        }
+
+        function showRelatedOptions(itemId) {
+            const item = sampleCourses.find(course => course.id === itemId);
+            if (!item) return;
+            
+            closeModal('courseModal');
+            
+            // Show personalized colleges and scholarships based on user profile
+            let personalizedMessage = '';
+            if (currentUser) {
+                personalizedMessage = `
+                    <div class="personalized-content" style="margin-bottom: 2rem;">
+                        <h3>🎯 Personalized for You</h3>
+                        <p><strong>Location:</strong> Based on your location (${currentUser.location}), here are nearby options.</p>
+                        <p><strong>Category:</strong> As ${currentUser.caste.toUpperCase()} category student, you have special quotas and scholarships available.</p>
+                        <p><strong>Gender:</strong> Additional support programs available for ${currentUser.gender} students.</p>
+                    </div>
+                `;
+            }
+            
+            alert('🎯 Showing personalized colleges and scholarships based on your profile and the selected ' + item.type + '!');
+        }
+
+        // Like and hide functions
+        function toggleLike(itemId) {
+            const index = likedItems.indexOf(itemId);
+            if (index === -1) {
+                likedItems.push(itemId);
+            } else {
+                likedItems.splice(index, 1);
+            }
+            performSearch(); // Refresh current view
+        }
+
+        function hideItem(itemId) {
+            if (!hiddenItems.includes(itemId)) {
+                hiddenItems.push(itemId);
+            }
+            performSearch(); // Refresh current view
+        }
+
+        function showLiked() {
+            showPage('liked');
+        }
+
+        function displayLikedItems() {
+            const likedContent = document.getElementById('likedContent');
+            const likedCourses = sampleCourses.filter(item => likedItems.includes(item.id));
+            
+            if (likedCourses.length === 0) {
+                likedContent.innerHTML = '<p style="text-align: center; color: #666;">No liked items yet. Explore and like courses, colleges, or scholarships!</p>';
+                return;
+            }
+            
+            likedContent.innerHTML = likedCourses.map(item => createItemCard(item)).join('');
+        }
+
+        // Modal functions
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Initialize
+        updateNavigation();
+    </script>
+</body>
+</html>
